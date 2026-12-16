@@ -21,7 +21,7 @@ jobs:
 
       - name: Create Android project
         run: |
-          HTML=$(ls *.html | head -n 1)
+          HTML=$(find . -iname '*.html' | sort | head -n 1)
           APP=android/app/src/main
           mkdir -p $APP/assets $APP/java/com/claudik/chess $APP/res/drawable
           cp "$HTML" $APP/assets/index.html
